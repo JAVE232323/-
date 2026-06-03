@@ -1,0 +1,1160 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище ВетеринарнаяАптекаModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Виды_животных">
+          <Key>
+            <PropertyRef Name="Код_вида_животного" />
+          </Key>
+          <Property Name="Код_вида_животного" Type="int" Nullable="false" />
+          <Property Name="Наименование_вида" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Должности">
+          <Key>
+            <PropertyRef Name="Код_должности" />
+          </Key>
+          <Property Name="Код_должности" Type="int" Nullable="false" />
+          <Property Name="Наименование_должности" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Единицы_измерения">
+          <Key>
+            <PropertyRef Name="Код_ед_измерения" />
+          </Key>
+          <Property Name="Код_ед_измерения" Type="int" Nullable="false" />
+          <Property Name="Наименование_ед_изм" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Животные">
+          <Key>
+            <PropertyRef Name="Код_животного" />
+          </Key>
+          <Property Name="Код_животного" Type="int" Nullable="false" />
+          <Property Name="Код_клиента" Type="int" Nullable="false" />
+          <Property Name="Кличка" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Код_вида_животного" Type="int" Nullable="false" />
+          <Property Name="Код_породы" Type="int" />
+          <Property Name="Дата_рождения" Type="date" />
+          <Property Name="Ветеринарный_паспорт" Type="nvarchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="Категории">
+          <Key>
+            <PropertyRef Name="Код_категории" />
+          </Key>
+          <Property Name="Код_категории" Type="int" Nullable="false" />
+          <Property Name="Наименование_категории" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Клиенты">
+          <Key>
+            <PropertyRef Name="Код_клиента" />
+          </Key>
+          <Property Name="Код_клиента" Type="int" Nullable="false" />
+          <Property Name="Фамилия" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Имя" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Отчество" Type="nvarchar" MaxLength="30" />
+          <Property Name="Телефон" Type="nvarchar" MaxLength="15" />
+        </EntityType>
+        <EntityType Name="Породы">
+          <Key>
+            <PropertyRef Name="Код_породы" />
+          </Key>
+          <Property Name="Код_породы" Type="int" Nullable="false" />
+          <Property Name="Наименование_породы" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Поставки">
+          <Key>
+            <PropertyRef Name="Код_поставки" />
+          </Key>
+          <Property Name="Код_поставки" Type="int" Nullable="false" />
+          <Property Name="Код_поставщика" Type="int" Nullable="false" />
+          <Property Name="Код_сотрудника" Type="int" Nullable="false" />
+          <Property Name="Дата_поставки" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Поставщики">
+          <Key>
+            <PropertyRef Name="Код_поставщика" />
+          </Key>
+          <Property Name="Код_поставщика" Type="int" Nullable="false" />
+          <Property Name="Наименование" Type="nvarchar" MaxLength="25" Nullable="false" />
+          <Property Name="ИНН" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="ОКПО" Type="nvarchar" MaxLength="10" />
+          <Property Name="Телефон" Type="nvarchar" MaxLength="15" />
+          <Property Name="Юридический_адрес" Type="nvarchar" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="Продажи">
+          <Key>
+            <PropertyRef Name="Код_продажи" />
+          </Key>
+          <Property Name="Код_продажи" Type="int" Nullable="false" />
+          <Property Name="Код_клиента" Type="int" Nullable="false" />
+          <Property Name="Код_сотрудника" Type="int" Nullable="false" />
+          <Property Name="Дата_продажи" Type="date" Nullable="false" />
+          <Property Name="Итоговая_сумма" Type="money" />
+        </EntityType>
+        <EntityType Name="Производители">
+          <Key>
+            <PropertyRef Name="Код_производителя" />
+          </Key>
+          <Property Name="Код_производителя" Type="int" Nullable="false" />
+          <Property Name="Наименование_производителя" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Состав_поставки">
+          <Key>
+            <PropertyRef Name="Код_поставки" />
+            <PropertyRef Name="Код_товара" />
+          </Key>
+          <Property Name="Код_поставки" Type="int" Nullable="false" />
+          <Property Name="Код_товара" Type="int" Nullable="false" />
+          <Property Name="Количество" Type="int" Nullable="false" />
+          <Property Name="Закупочная_цена" Type="money" Nullable="false" />
+          <Property Name="Серия_партии" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Срок_годности" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Состав_продажи">
+          <Key>
+            <PropertyRef Name="Код_продажи" />
+            <PropertyRef Name="Код_товара" />
+          </Key>
+          <Property Name="Код_продажи" Type="int" Nullable="false" />
+          <Property Name="Код_товара" Type="int" Nullable="false" />
+          <Property Name="Количество" Type="int" Nullable="false" />
+          <Property Name="Цена_продажи" Type="money" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Сотрудники">
+          <Key>
+            <PropertyRef Name="Код_сотрудника" />
+          </Key>
+          <Property Name="Код_сотрудника" Type="int" Nullable="false" />
+          <Property Name="Фамилия" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Имя" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Отчество" Type="nvarchar" MaxLength="30" />
+          <Property Name="Код_должности" Type="int" Nullable="false" />
+          <Property Name="Телефон" Type="nvarchar" MaxLength="15" />
+          <Property Name="Логин" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Пароль" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Товары">
+          <Key>
+            <PropertyRef Name="Код_товара" />
+          </Key>
+          <Property Name="Код_товара" Type="int" Nullable="false" />
+          <Property Name="Наименование" Type="nvarchar" MaxLength="25" Nullable="false" />
+          <Property Name="Код_категории" Type="int" Nullable="false" />
+          <Property Name="Код_производителя" Type="int" Nullable="false" />
+          <Property Name="Действующее_вещество" Type="nvarchar" MaxLength="100" />
+          <Property Name="Дозировка" Type="nvarchar" MaxLength="50" />
+          <Property Name="Форма_выпуска" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Код_ед_измерения" Type="int" Nullable="false" />
+          <Property Name="Рецептурный" Type="bit" Nullable="false" />
+          <Property Name="Условия_хранения" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <Association Name="FK__Животные__Код_ви__59063A47">
+          <End Role="Виды_животных" Type="Self.Виды_животных" Multiplicity="1" />
+          <End Role="Животные" Type="Self.Животные" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Виды_животных">
+              <PropertyRef Name="Код_вида_животного" />
+            </Principal>
+            <Dependent Role="Животные">
+              <PropertyRef Name="Код_вида_животного" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Животные__Код_кл__5812160E">
+          <End Role="Клиенты" Type="Self.Клиенты" Multiplicity="1" />
+          <End Role="Животные" Type="Self.Животные" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Клиенты">
+              <PropertyRef Name="Код_клиента" />
+            </Principal>
+            <Dependent Role="Животные">
+              <PropertyRef Name="Код_клиента" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Животные__Код_по__59FA5E80">
+          <End Role="Породы" Type="Self.Породы" Multiplicity="0..1" />
+          <End Role="Животные" Type="Self.Животные" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Породы">
+              <PropertyRef Name="Код_породы" />
+            </Principal>
+            <Dependent Role="Животные">
+              <PropertyRef Name="Код_породы" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Поставки__Код_по__49C3F6B7">
+          <End Role="Поставщики" Type="Self.Поставщики" Multiplicity="1" />
+          <End Role="Поставки" Type="Self.Поставки" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Поставщики">
+              <PropertyRef Name="Код_поставщика" />
+            </Principal>
+            <Dependent Role="Поставки">
+              <PropertyRef Name="Код_поставщика" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Поставки__Код_со__4AB81AF0">
+          <End Role="Сотрудники" Type="Self.Сотрудники" Multiplicity="1" />
+          <End Role="Поставки" Type="Self.Поставки" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Сотрудники">
+              <PropertyRef Name="Код_сотрудника" />
+            </Principal>
+            <Dependent Role="Поставки">
+              <PropertyRef Name="Код_сотрудника" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Продажи__Код_кли__5CD6CB2B">
+          <End Role="Клиенты" Type="Self.Клиенты" Multiplicity="1" />
+          <End Role="Продажи" Type="Self.Продажи" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Клиенты">
+              <PropertyRef Name="Код_клиента" />
+            </Principal>
+            <Dependent Role="Продажи">
+              <PropertyRef Name="Код_клиента" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Продажи__Код_сот__5DCAEF64">
+          <End Role="Сотрудники" Type="Self.Сотрудники" Multiplicity="1" />
+          <End Role="Продажи" Type="Self.Продажи" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Сотрудники">
+              <PropertyRef Name="Код_сотрудника" />
+            </Principal>
+            <Dependent Role="Продажи">
+              <PropertyRef Name="Код_сотрудника" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Состав_по__Код_п__73BA3083">
+          <End Role="Поставки" Type="Self.Поставки" Multiplicity="1" />
+          <End Role="Состав_поставки" Type="Self.Состав_поставки" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Поставки">
+              <PropertyRef Name="Код_поставки" />
+            </Principal>
+            <Dependent Role="Состав_поставки">
+              <PropertyRef Name="Код_поставки" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Состав_по__Код_т__74AE54BC">
+          <End Role="Товары" Type="Self.Товары" Multiplicity="1" />
+          <End Role="Состав_поставки" Type="Self.Состав_поставки" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Товары">
+              <PropertyRef Name="Код_товара" />
+            </Principal>
+            <Dependent Role="Состав_поставки">
+              <PropertyRef Name="Код_товара" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Состав_пр__Код_п__7F2BE32F">
+          <End Role="Продажи" Type="Self.Продажи" Multiplicity="1" />
+          <End Role="Состав_продажи" Type="Self.Состав_продажи" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Продажи">
+              <PropertyRef Name="Код_продажи" />
+            </Principal>
+            <Dependent Role="Состав_продажи">
+              <PropertyRef Name="Код_продажи" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Состав_пр__Код_т__00200768">
+          <End Role="Товары" Type="Self.Товары" Multiplicity="1" />
+          <End Role="Состав_продажи" Type="Self.Состав_продажи" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Товары">
+              <PropertyRef Name="Код_товара" />
+            </Principal>
+            <Dependent Role="Состав_продажи">
+              <PropertyRef Name="Код_товара" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Сотрудник__Код_д__46E78A0C">
+          <End Role="Должности" Type="Self.Должности" Multiplicity="1" />
+          <End Role="Сотрудники" Type="Self.Сотрудники" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Должности">
+              <PropertyRef Name="Код_должности" />
+            </Principal>
+            <Dependent Role="Сотрудники">
+              <PropertyRef Name="Код_должности" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Товары__Код_ед_и__4F7CD00D">
+          <End Role="Единицы_измерения" Type="Self.Единицы_измерения" Multiplicity="1" />
+          <End Role="Товары" Type="Self.Товары" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Единицы_измерения">
+              <PropertyRef Name="Код_ед_измерения" />
+            </Principal>
+            <Dependent Role="Товары">
+              <PropertyRef Name="Код_ед_измерения" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Товары__Код_кате__4D94879B">
+          <End Role="Категории" Type="Self.Категории" Multiplicity="1" />
+          <End Role="Товары" Type="Self.Товары" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Категории">
+              <PropertyRef Name="Код_категории" />
+            </Principal>
+            <Dependent Role="Товары">
+              <PropertyRef Name="Код_категории" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Товары__Код_прои__4E88ABD4">
+          <End Role="Производители" Type="Self.Производители" Multiplicity="1" />
+          <End Role="Товары" Type="Self.Товары" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Производители">
+              <PropertyRef Name="Код_производителя" />
+            </Principal>
+            <Dependent Role="Товары">
+              <PropertyRef Name="Код_производителя" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
+        <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="Хранилище ВетеринарнаяАптекаModelContainer">
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Виды_животных" EntityType="Self.Виды_животных" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Должности" EntityType="Self.Должности" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Единицы_измерения" EntityType="Self.Единицы_измерения" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Животные" EntityType="Self.Животные" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Категории" EntityType="Self.Категории" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Клиенты" EntityType="Self.Клиенты" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Породы" EntityType="Self.Породы" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Поставки" EntityType="Self.Поставки" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Поставщики" EntityType="Self.Поставщики" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Продажи" EntityType="Self.Продажи" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Производители" EntityType="Self.Производители" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Состав_поставки" EntityType="Self.Состав_поставки" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Состав_продажи" EntityType="Self.Состав_продажи" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Сотрудники" EntityType="Self.Сотрудники" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Товары" EntityType="Self.Товары" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Животные__Код_ви__59063A47" Association="Self.FK__Животные__Код_ви__59063A47">
+            <End Role="Виды_животных" EntitySet="Виды_животных" />
+            <End Role="Животные" EntitySet="Животные" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Животные__Код_кл__5812160E" Association="Self.FK__Животные__Код_кл__5812160E">
+            <End Role="Клиенты" EntitySet="Клиенты" />
+            <End Role="Животные" EntitySet="Животные" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Животные__Код_по__59FA5E80" Association="Self.FK__Животные__Код_по__59FA5E80">
+            <End Role="Породы" EntitySet="Породы" />
+            <End Role="Животные" EntitySet="Животные" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Поставки__Код_по__49C3F6B7" Association="Self.FK__Поставки__Код_по__49C3F6B7">
+            <End Role="Поставщики" EntitySet="Поставщики" />
+            <End Role="Поставки" EntitySet="Поставки" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Поставки__Код_со__4AB81AF0" Association="Self.FK__Поставки__Код_со__4AB81AF0">
+            <End Role="Сотрудники" EntitySet="Сотрудники" />
+            <End Role="Поставки" EntitySet="Поставки" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Продажи__Код_кли__5CD6CB2B" Association="Self.FK__Продажи__Код_кли__5CD6CB2B">
+            <End Role="Клиенты" EntitySet="Клиенты" />
+            <End Role="Продажи" EntitySet="Продажи" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Продажи__Код_сот__5DCAEF64" Association="Self.FK__Продажи__Код_сот__5DCAEF64">
+            <End Role="Сотрудники" EntitySet="Сотрудники" />
+            <End Role="Продажи" EntitySet="Продажи" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Состав_по__Код_п__73BA3083" Association="Self.FK__Состав_по__Код_п__73BA3083">
+            <End Role="Поставки" EntitySet="Поставки" />
+            <End Role="Состав_поставки" EntitySet="Состав_поставки" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Состав_по__Код_т__74AE54BC" Association="Self.FK__Состав_по__Код_т__74AE54BC">
+            <End Role="Товары" EntitySet="Товары" />
+            <End Role="Состав_поставки" EntitySet="Состав_поставки" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Состав_пр__Код_п__7F2BE32F" Association="Self.FK__Состав_пр__Код_п__7F2BE32F">
+            <End Role="Продажи" EntitySet="Продажи" />
+            <End Role="Состав_продажи" EntitySet="Состав_продажи" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Состав_пр__Код_т__00200768" Association="Self.FK__Состав_пр__Код_т__00200768">
+            <End Role="Товары" EntitySet="Товары" />
+            <End Role="Состав_продажи" EntitySet="Состав_продажи" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Сотрудник__Код_д__46E78A0C" Association="Self.FK__Сотрудник__Код_д__46E78A0C">
+            <End Role="Должности" EntitySet="Должности" />
+            <End Role="Сотрудники" EntitySet="Сотрудники" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Товары__Код_ед_и__4F7CD00D" Association="Self.FK__Товары__Код_ед_и__4F7CD00D">
+            <End Role="Единицы_измерения" EntitySet="Единицы_измерения" />
+            <End Role="Товары" EntitySet="Товары" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Товары__Код_кате__4D94879B" Association="Self.FK__Товары__Код_кате__4D94879B">
+            <End Role="Категории" EntitySet="Категории" />
+            <End Role="Товары" EntitySet="Товары" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Товары__Код_прои__4E88ABD4" Association="Self.FK__Товары__Код_прои__4E88ABD4">
+            <End Role="Производители" EntitySet="Производители" />
+            <End Role="Товары" EntitySet="Товары" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ВетеринарнаяАптекаModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Виды_животных">
+          <Key>
+            <PropertyRef Name="Код_вида_животного" />
+          </Key>
+          <Property Name="Код_вида_животного" Type="Int32" Nullable="false" />
+          <Property Name="Наименование_вида" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Животные" Relationship="Self.FK__Животные__Код_ви__59063A47" FromRole="Виды_животных" ToRole="Животные" />
+        </EntityType>
+        <EntityType Name="Должности">
+          <Key>
+            <PropertyRef Name="Код_должности" />
+          </Key>
+          <Property Name="Код_должности" Type="Int32" Nullable="false" />
+          <Property Name="Наименование_должности" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Сотрудники" Relationship="Self.FK__Сотрудник__Код_д__46E78A0C" FromRole="Должности" ToRole="Сотрудники" />
+        </EntityType>
+        <EntityType Name="Единицы_измерения">
+          <Key>
+            <PropertyRef Name="Код_ед_измерения" />
+          </Key>
+          <Property Name="Код_ед_измерения" Type="Int32" Nullable="false" />
+          <Property Name="Наименование_ед_изм" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Товары" Relationship="Self.FK__Товары__Код_ед_и__4F7CD00D" FromRole="Единицы_измерения" ToRole="Товары" />
+        </EntityType>
+        <EntityType Name="Животные">
+          <Key>
+            <PropertyRef Name="Код_животного" />
+          </Key>
+          <Property Name="Код_животного" Type="Int32" Nullable="false" />
+          <Property Name="Код_клиента" Type="Int32" Nullable="false" />
+          <Property Name="Кличка" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Код_вида_животного" Type="Int32" Nullable="false" />
+          <Property Name="Код_породы" Type="Int32" />
+          <Property Name="Дата_рождения" Type="DateTime" Precision="0" />
+          <Property Name="Ветеринарный_паспорт" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Виды_животных" Relationship="Self.FK__Животные__Код_ви__59063A47" FromRole="Животные" ToRole="Виды_животных" />
+          <NavigationProperty Name="Клиенты" Relationship="Self.FK__Животные__Код_кл__5812160E" FromRole="Животные" ToRole="Клиенты" />
+          <NavigationProperty Name="Породы" Relationship="Self.FK__Животные__Код_по__59FA5E80" FromRole="Животные" ToRole="Породы" />
+        </EntityType>
+        <EntityType Name="Категории">
+          <Key>
+            <PropertyRef Name="Код_категории" />
+          </Key>
+          <Property Name="Код_категории" Type="Int32" Nullable="false" />
+          <Property Name="Наименование_категории" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Товары" Relationship="Self.FK__Товары__Код_кате__4D94879B" FromRole="Категории" ToRole="Товары" />
+        </EntityType>
+        <EntityType Name="Клиенты">
+          <Key>
+            <PropertyRef Name="Код_клиента" />
+          </Key>
+          <Property Name="Код_клиента" Type="Int32" Nullable="false" />
+          <Property Name="Фамилия" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Имя" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Отчество" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="Телефон" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Животные" Relationship="Self.FK__Животные__Код_кл__5812160E" FromRole="Клиенты" ToRole="Животные" />
+          <NavigationProperty Name="Продажи" Relationship="Self.FK__Продажи__Код_кли__5CD6CB2B" FromRole="Клиенты" ToRole="Продажи" />
+        </EntityType>
+        <EntityType Name="Породы">
+          <Key>
+            <PropertyRef Name="Код_породы" />
+          </Key>
+          <Property Name="Код_породы" Type="Int32" Nullable="false" />
+          <Property Name="Наименование_породы" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Животные" Relationship="Self.FK__Животные__Код_по__59FA5E80" FromRole="Породы" ToRole="Животные" />
+        </EntityType>
+        <EntityType Name="Поставки">
+          <Key>
+            <PropertyRef Name="Код_поставки" />
+          </Key>
+          <Property Name="Код_поставки" Type="Int32" Nullable="false" />
+          <Property Name="Код_поставщика" Type="Int32" Nullable="false" />
+          <Property Name="Код_сотрудника" Type="Int32" Nullable="false" />
+          <Property Name="Дата_поставки" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Поставщики" Relationship="Self.FK__Поставки__Код_по__49C3F6B7" FromRole="Поставки" ToRole="Поставщики" />
+          <NavigationProperty Name="Сотрудники" Relationship="Self.FK__Поставки__Код_со__4AB81AF0" FromRole="Поставки" ToRole="Сотрудники" />
+          <NavigationProperty Name="Состав_поставки" Relationship="Self.FK__Состав_по__Код_п__73BA3083" FromRole="Поставки" ToRole="Состав_поставки" />
+        </EntityType>
+        <EntityType Name="Поставщики">
+          <Key>
+            <PropertyRef Name="Код_поставщика" />
+          </Key>
+          <Property Name="Код_поставщика" Type="Int32" Nullable="false" />
+          <Property Name="Наименование" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ИНН" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ОКПО" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Телефон" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Юридический_адрес" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Поставки" Relationship="Self.FK__Поставки__Код_по__49C3F6B7" FromRole="Поставщики" ToRole="Поставки" />
+        </EntityType>
+        <EntityType Name="Продажи">
+          <Key>
+            <PropertyRef Name="Код_продажи" />
+          </Key>
+          <Property Name="Код_продажи" Type="Int32" Nullable="false" />
+          <Property Name="Код_клиента" Type="Int32" Nullable="false" />
+          <Property Name="Код_сотрудника" Type="Int32" Nullable="false" />
+          <Property Name="Дата_продажи" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Итоговая_сумма" Type="Decimal" Precision="19" Scale="4" />
+          <NavigationProperty Name="Клиенты" Relationship="Self.FK__Продажи__Код_кли__5CD6CB2B" FromRole="Продажи" ToRole="Клиенты" />
+          <NavigationProperty Name="Сотрудники" Relationship="Self.FK__Продажи__Код_сот__5DCAEF64" FromRole="Продажи" ToRole="Сотрудники" />
+          <NavigationProperty Name="Состав_продажи" Relationship="Self.FK__Состав_пр__Код_п__7F2BE32F" FromRole="Продажи" ToRole="Состав_продажи" />
+        </EntityType>
+        <EntityType Name="Производители">
+          <Key>
+            <PropertyRef Name="Код_производителя" />
+          </Key>
+          <Property Name="Код_производителя" Type="Int32" Nullable="false" />
+          <Property Name="Наименование_производителя" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Товары" Relationship="Self.FK__Товары__Код_прои__4E88ABD4" FromRole="Производители" ToRole="Товары" />
+        </EntityType>
+        <EntityType Name="Состав_поставки">
+          <Key>
+            <PropertyRef Name="Код_поставки" />
+            <PropertyRef Name="Код_товара" />
+          </Key>
+          <Property Name="Код_поставки" Type="Int32" Nullable="false" />
+          <Property Name="Код_товара" Type="Int32" Nullable="false" />
+          <Property Name="Количество" Type="Int32" Nullable="false" />
+          <Property Name="Закупочная_цена" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="Серия_партии" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Срок_годности" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Поставки" Relationship="Self.FK__Состав_по__Код_п__73BA3083" FromRole="Состав_поставки" ToRole="Поставки" />
+          <NavigationProperty Name="Товары" Relationship="Self.FK__Состав_по__Код_т__74AE54BC" FromRole="Состав_поставки" ToRole="Товары" />
+        </EntityType>
+        <EntityType Name="Состав_продажи">
+          <Key>
+            <PropertyRef Name="Код_продажи" />
+            <PropertyRef Name="Код_товара" />
+          </Key>
+          <Property Name="Код_продажи" Type="Int32" Nullable="false" />
+          <Property Name="Код_товара" Type="Int32" Nullable="false" />
+          <Property Name="Количество" Type="Int32" Nullable="false" />
+          <Property Name="Цена_продажи" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <NavigationProperty Name="Продажи" Relationship="Self.FK__Состав_пр__Код_п__7F2BE32F" FromRole="Состав_продажи" ToRole="Продажи" />
+          <NavigationProperty Name="Товары" Relationship="Self.FK__Состав_пр__Код_т__00200768" FromRole="Состав_продажи" ToRole="Товары" />
+        </EntityType>
+        <EntityType Name="Сотрудники">
+          <Key>
+            <PropertyRef Name="Код_сотрудника" />
+          </Key>
+          <Property Name="Код_сотрудника" Type="Int32" Nullable="false" />
+          <Property Name="Фамилия" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Имя" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Отчество" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="Код_должности" Type="Int32" Nullable="false" />
+          <Property Name="Телефон" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Логин" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Пароль" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Должности" Relationship="Self.FK__Сотрудник__Код_д__46E78A0C" FromRole="Сотрудники" ToRole="Должности" />
+          <NavigationProperty Name="Поставки" Relationship="Self.FK__Поставки__Код_со__4AB81AF0" FromRole="Сотрудники" ToRole="Поставки" />
+          <NavigationProperty Name="Продажи" Relationship="Self.FK__Продажи__Код_сот__5DCAEF64" FromRole="Сотрудники" ToRole="Продажи" />
+        </EntityType>
+        <EntityType Name="Товары">
+          <Key>
+            <PropertyRef Name="Код_товара" />
+          </Key>
+          <Property Name="Код_товара" Type="Int32" Nullable="false" />
+          <Property Name="Наименование" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Код_категории" Type="Int32" Nullable="false" />
+          <Property Name="Код_производителя" Type="Int32" Nullable="false" />
+          <Property Name="Действующее_вещество" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Дозировка" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Форма_выпуска" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Код_ед_измерения" Type="Int32" Nullable="false" />
+          <Property Name="Рецептурный" Type="Boolean" Nullable="false" />
+          <Property Name="Условия_хранения" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Единицы_измерения" Relationship="Self.FK__Товары__Код_ед_и__4F7CD00D" FromRole="Товары" ToRole="Единицы_измерения" />
+          <NavigationProperty Name="Категории" Relationship="Self.FK__Товары__Код_кате__4D94879B" FromRole="Товары" ToRole="Категории" />
+          <NavigationProperty Name="Производители" Relationship="Self.FK__Товары__Код_прои__4E88ABD4" FromRole="Товары" ToRole="Производители" />
+          <NavigationProperty Name="Состав_поставки" Relationship="Self.FK__Состав_по__Код_т__74AE54BC" FromRole="Товары" ToRole="Состав_поставки" />
+          <NavigationProperty Name="Состав_продажи" Relationship="Self.FK__Состав_пр__Код_т__00200768" FromRole="Товары" ToRole="Состав_продажи" />
+        </EntityType>
+        <Association Name="FK__Животные__Код_ви__59063A47">
+          <End Role="Виды_животных" Type="Self.Виды_животных" Multiplicity="1" />
+          <End Role="Животные" Type="Self.Животные" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Виды_животных">
+              <PropertyRef Name="Код_вида_животного" />
+            </Principal>
+            <Dependent Role="Животные">
+              <PropertyRef Name="Код_вида_животного" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Сотрудник__Код_д__46E78A0C">
+          <End Role="Должности" Type="Self.Должности" Multiplicity="1" />
+          <End Role="Сотрудники" Type="Self.Сотрудники" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Должности">
+              <PropertyRef Name="Код_должности" />
+            </Principal>
+            <Dependent Role="Сотрудники">
+              <PropertyRef Name="Код_должности" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Товары__Код_ед_и__4F7CD00D">
+          <End Role="Единицы_измерения" Type="Self.Единицы_измерения" Multiplicity="1" />
+          <End Role="Товары" Type="Self.Товары" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Единицы_измерения">
+              <PropertyRef Name="Код_ед_измерения" />
+            </Principal>
+            <Dependent Role="Товары">
+              <PropertyRef Name="Код_ед_измерения" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Животные__Код_кл__5812160E">
+          <End Role="Клиенты" Type="Self.Клиенты" Multiplicity="1" />
+          <End Role="Животные" Type="Self.Животные" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Клиенты">
+              <PropertyRef Name="Код_клиента" />
+            </Principal>
+            <Dependent Role="Животные">
+              <PropertyRef Name="Код_клиента" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Животные__Код_по__59FA5E80">
+          <End Role="Породы" Type="Self.Породы" Multiplicity="0..1" />
+          <End Role="Животные" Type="Self.Животные" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Породы">
+              <PropertyRef Name="Код_породы" />
+            </Principal>
+            <Dependent Role="Животные">
+              <PropertyRef Name="Код_породы" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Товары__Код_кате__4D94879B">
+          <End Role="Категории" Type="Self.Категории" Multiplicity="1" />
+          <End Role="Товары" Type="Self.Товары" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Категории">
+              <PropertyRef Name="Код_категории" />
+            </Principal>
+            <Dependent Role="Товары">
+              <PropertyRef Name="Код_категории" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Продажи__Код_кли__5CD6CB2B">
+          <End Role="Клиенты" Type="Self.Клиенты" Multiplicity="1" />
+          <End Role="Продажи" Type="Self.Продажи" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Клиенты">
+              <PropertyRef Name="Код_клиента" />
+            </Principal>
+            <Dependent Role="Продажи">
+              <PropertyRef Name="Код_клиента" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Поставки__Код_по__49C3F6B7">
+          <End Role="Поставщики" Type="Self.Поставщики" Multiplicity="1" />
+          <End Role="Поставки" Type="Self.Поставки" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Поставщики">
+              <PropertyRef Name="Код_поставщика" />
+            </Principal>
+            <Dependent Role="Поставки">
+              <PropertyRef Name="Код_поставщика" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Поставки__Код_со__4AB81AF0">
+          <End Role="Сотрудники" Type="Self.Сотрудники" Multiplicity="1" />
+          <End Role="Поставки" Type="Self.Поставки" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Сотрудники">
+              <PropertyRef Name="Код_сотрудника" />
+            </Principal>
+            <Dependent Role="Поставки">
+              <PropertyRef Name="Код_сотрудника" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Состав_по__Код_п__73BA3083">
+          <End Role="Поставки" Type="Self.Поставки" Multiplicity="1" />
+          <End Role="Состав_поставки" Type="Self.Состав_поставки" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Поставки">
+              <PropertyRef Name="Код_поставки" />
+            </Principal>
+            <Dependent Role="Состав_поставки">
+              <PropertyRef Name="Код_поставки" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Продажи__Код_сот__5DCAEF64">
+          <End Role="Сотрудники" Type="Self.Сотрудники" Multiplicity="1" />
+          <End Role="Продажи" Type="Self.Продажи" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Сотрудники">
+              <PropertyRef Name="Код_сотрудника" />
+            </Principal>
+            <Dependent Role="Продажи">
+              <PropertyRef Name="Код_сотрудника" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Состав_пр__Код_п__7F2BE32F">
+          <End Role="Продажи" Type="Self.Продажи" Multiplicity="1" />
+          <End Role="Состав_продажи" Type="Self.Состав_продажи" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Продажи">
+              <PropertyRef Name="Код_продажи" />
+            </Principal>
+            <Dependent Role="Состав_продажи">
+              <PropertyRef Name="Код_продажи" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Товары__Код_прои__4E88ABD4">
+          <End Role="Производители" Type="Self.Производители" Multiplicity="1" />
+          <End Role="Товары" Type="Self.Товары" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Производители">
+              <PropertyRef Name="Код_производителя" />
+            </Principal>
+            <Dependent Role="Товары">
+              <PropertyRef Name="Код_производителя" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Состав_по__Код_т__74AE54BC">
+          <End Role="Товары" Type="Self.Товары" Multiplicity="1" />
+          <End Role="Состав_поставки" Type="Self.Состав_поставки" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Товары">
+              <PropertyRef Name="Код_товара" />
+            </Principal>
+            <Dependent Role="Состав_поставки">
+              <PropertyRef Name="Код_товара" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Состав_пр__Код_т__00200768">
+          <End Role="Товары" Type="Self.Товары" Multiplicity="1" />
+          <End Role="Состав_продажи" Type="Self.Состав_продажи" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Товары">
+              <PropertyRef Name="Код_товара" />
+            </Principal>
+            <Dependent Role="Состав_продажи">
+              <PropertyRef Name="Код_товара" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ВетеринарнаяАптекаEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="Виды_животных" EntityType="Self.Виды_животных" />
+          <EntitySet Name="Должности" EntityType="Self.Должности" />
+          <EntitySet Name="Единицы_измерения" EntityType="Self.Единицы_измерения" />
+          <EntitySet Name="Животные" EntityType="Self.Животные" />
+          <EntitySet Name="Категории" EntityType="Self.Категории" />
+          <EntitySet Name="Клиенты" EntityType="Self.Клиенты" />
+          <EntitySet Name="Породы" EntityType="Self.Породы" />
+          <EntitySet Name="Поставки" EntityType="Self.Поставки" />
+          <EntitySet Name="Поставщики" EntityType="Self.Поставщики" />
+          <EntitySet Name="Продажи" EntityType="Self.Продажи" />
+          <EntitySet Name="Производители" EntityType="Self.Производители" />
+          <EntitySet Name="Состав_поставки" EntityType="Self.Состав_поставки" />
+          <EntitySet Name="Состав_продажи" EntityType="Self.Состав_продажи" />
+          <EntitySet Name="Сотрудники" EntityType="Self.Сотрудники" />
+          <EntitySet Name="Товары" EntityType="Self.Товары" />
+          <AssociationSet Name="FK__Животные__Код_ви__59063A47" Association="Self.FK__Животные__Код_ви__59063A47">
+            <End Role="Виды_животных" EntitySet="Виды_животных" />
+            <End Role="Животные" EntitySet="Животные" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Сотрудник__Код_д__46E78A0C" Association="Self.FK__Сотрудник__Код_д__46E78A0C">
+            <End Role="Должности" EntitySet="Должности" />
+            <End Role="Сотрудники" EntitySet="Сотрудники" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Товары__Код_ед_и__4F7CD00D" Association="Self.FK__Товары__Код_ед_и__4F7CD00D">
+            <End Role="Единицы_измерения" EntitySet="Единицы_измерения" />
+            <End Role="Товары" EntitySet="Товары" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Животные__Код_кл__5812160E" Association="Self.FK__Животные__Код_кл__5812160E">
+            <End Role="Клиенты" EntitySet="Клиенты" />
+            <End Role="Животные" EntitySet="Животные" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Животные__Код_по__59FA5E80" Association="Self.FK__Животные__Код_по__59FA5E80">
+            <End Role="Породы" EntitySet="Породы" />
+            <End Role="Животные" EntitySet="Животные" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Товары__Код_кате__4D94879B" Association="Self.FK__Товары__Код_кате__4D94879B">
+            <End Role="Категории" EntitySet="Категории" />
+            <End Role="Товары" EntitySet="Товары" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Продажи__Код_кли__5CD6CB2B" Association="Self.FK__Продажи__Код_кли__5CD6CB2B">
+            <End Role="Клиенты" EntitySet="Клиенты" />
+            <End Role="Продажи" EntitySet="Продажи" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Поставки__Код_по__49C3F6B7" Association="Self.FK__Поставки__Код_по__49C3F6B7">
+            <End Role="Поставщики" EntitySet="Поставщики" />
+            <End Role="Поставки" EntitySet="Поставки" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Поставки__Код_со__4AB81AF0" Association="Self.FK__Поставки__Код_со__4AB81AF0">
+            <End Role="Сотрудники" EntitySet="Сотрудники" />
+            <End Role="Поставки" EntitySet="Поставки" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Состав_по__Код_п__73BA3083" Association="Self.FK__Состав_по__Код_п__73BA3083">
+            <End Role="Поставки" EntitySet="Поставки" />
+            <End Role="Состав_поставки" EntitySet="Состав_поставки" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Продажи__Код_сот__5DCAEF64" Association="Self.FK__Продажи__Код_сот__5DCAEF64">
+            <End Role="Сотрудники" EntitySet="Сотрудники" />
+            <End Role="Продажи" EntitySet="Продажи" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Состав_пр__Код_п__7F2BE32F" Association="Self.FK__Состав_пр__Код_п__7F2BE32F">
+            <End Role="Продажи" EntitySet="Продажи" />
+            <End Role="Состав_продажи" EntitySet="Состав_продажи" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Товары__Код_прои__4E88ABD4" Association="Self.FK__Товары__Код_прои__4E88ABD4">
+            <End Role="Производители" EntitySet="Производители" />
+            <End Role="Товары" EntitySet="Товары" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Состав_по__Код_т__74AE54BC" Association="Self.FK__Состав_по__Код_т__74AE54BC">
+            <End Role="Товары" EntitySet="Товары" />
+            <End Role="Состав_поставки" EntitySet="Состав_поставки" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Состав_пр__Код_т__00200768" Association="Self.FK__Состав_пр__Код_т__00200768">
+            <End Role="Товары" EntitySet="Товары" />
+            <End Role="Состав_продажи" EntitySet="Состав_продажи" />
+          </AssociationSet>
+          <FunctionImport Name="sp_alterdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_creatediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_dropdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(ВетеринарнаяАптекаModel.sp_helpdiagramdefinition_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(ВетеринарнаяАптекаModel.sp_helpdiagrams_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_renamediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="new_diagramname" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_upgraddiagrams" />
+        </EntityContainer>
+        <ComplexType Name="sp_helpdiagramdefinition_Result">
+          <Property Type="Int32" Name="version" Nullable="true" />
+          <Property Type="Binary" Name="definition" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_helpdiagrams_Result">
+          <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+          <Property Type="Int32" Name="OwnerID" Nullable="false" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище ВетеринарнаяАптекаModelContainer" CdmEntityContainer="ВетеринарнаяАптекаEntities">
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Виды_животных">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Виды_животных">
+              <MappingFragment StoreEntitySet="Виды_животных">
+                <ScalarProperty Name="Код_вида_животного" ColumnName="Код_вида_животного" />
+                <ScalarProperty Name="Наименование_вида" ColumnName="Наименование_вида" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Должности">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Должности">
+              <MappingFragment StoreEntitySet="Должности">
+                <ScalarProperty Name="Код_должности" ColumnName="Код_должности" />
+                <ScalarProperty Name="Наименование_должности" ColumnName="Наименование_должности" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Единицы_измерения">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Единицы_измерения">
+              <MappingFragment StoreEntitySet="Единицы_измерения">
+                <ScalarProperty Name="Код_ед_измерения" ColumnName="Код_ед_измерения" />
+                <ScalarProperty Name="Наименование_ед_изм" ColumnName="Наименование_ед_изм" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Животные">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Животные">
+              <MappingFragment StoreEntitySet="Животные">
+                <ScalarProperty Name="Код_животного" ColumnName="Код_животного" />
+                <ScalarProperty Name="Код_клиента" ColumnName="Код_клиента" />
+                <ScalarProperty Name="Кличка" ColumnName="Кличка" />
+                <ScalarProperty Name="Код_вида_животного" ColumnName="Код_вида_животного" />
+                <ScalarProperty Name="Код_породы" ColumnName="Код_породы" />
+                <ScalarProperty Name="Дата_рождения" ColumnName="Дата_рождения" />
+                <ScalarProperty Name="Ветеринарный_паспорт" ColumnName="Ветеринарный_паспорт" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Категории">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Категории">
+              <MappingFragment StoreEntitySet="Категории">
+                <ScalarProperty Name="Код_категории" ColumnName="Код_категории" />
+                <ScalarProperty Name="Наименование_категории" ColumnName="Наименование_категории" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Клиенты">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Клиенты">
+              <MappingFragment StoreEntitySet="Клиенты">
+                <ScalarProperty Name="Код_клиента" ColumnName="Код_клиента" />
+                <ScalarProperty Name="Фамилия" ColumnName="Фамилия" />
+                <ScalarProperty Name="Имя" ColumnName="Имя" />
+                <ScalarProperty Name="Отчество" ColumnName="Отчество" />
+                <ScalarProperty Name="Телефон" ColumnName="Телефон" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Породы">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Породы">
+              <MappingFragment StoreEntitySet="Породы">
+                <ScalarProperty Name="Код_породы" ColumnName="Код_породы" />
+                <ScalarProperty Name="Наименование_породы" ColumnName="Наименование_породы" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Поставки">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Поставки">
+              <MappingFragment StoreEntitySet="Поставки">
+                <ScalarProperty Name="Код_поставки" ColumnName="Код_поставки" />
+                <ScalarProperty Name="Код_поставщика" ColumnName="Код_поставщика" />
+                <ScalarProperty Name="Код_сотрудника" ColumnName="Код_сотрудника" />
+                <ScalarProperty Name="Дата_поставки" ColumnName="Дата_поставки" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Поставщики">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Поставщики">
+              <MappingFragment StoreEntitySet="Поставщики">
+                <ScalarProperty Name="Код_поставщика" ColumnName="Код_поставщика" />
+                <ScalarProperty Name="Наименование" ColumnName="Наименование" />
+                <ScalarProperty Name="ИНН" ColumnName="ИНН" />
+                <ScalarProperty Name="ОКПО" ColumnName="ОКПО" />
+                <ScalarProperty Name="Телефон" ColumnName="Телефон" />
+                <ScalarProperty Name="Юридический_адрес" ColumnName="Юридический_адрес" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Продажи">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Продажи">
+              <MappingFragment StoreEntitySet="Продажи">
+                <ScalarProperty Name="Код_продажи" ColumnName="Код_продажи" />
+                <ScalarProperty Name="Код_клиента" ColumnName="Код_клиента" />
+                <ScalarProperty Name="Код_сотрудника" ColumnName="Код_сотрудника" />
+                <ScalarProperty Name="Дата_продажи" ColumnName="Дата_продажи" />
+                <ScalarProperty Name="Итоговая_сумма" ColumnName="Итоговая_сумма" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Производители">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Производители">
+              <MappingFragment StoreEntitySet="Производители">
+                <ScalarProperty Name="Код_производителя" ColumnName="Код_производителя" />
+                <ScalarProperty Name="Наименование_производителя" ColumnName="Наименование_производителя" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Состав_поставки">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Состав_поставки">
+              <MappingFragment StoreEntitySet="Состав_поставки">
+                <ScalarProperty Name="Код_поставки" ColumnName="Код_поставки" />
+                <ScalarProperty Name="Код_товара" ColumnName="Код_товара" />
+                <ScalarProperty Name="Количество" ColumnName="Количество" />
+                <ScalarProperty Name="Закупочная_цена" ColumnName="Закупочная_цена" />
+                <ScalarProperty Name="Серия_партии" ColumnName="Серия_партии" />
+                <ScalarProperty Name="Срок_годности" ColumnName="Срок_годности" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Состав_продажи">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Состав_продажи">
+              <MappingFragment StoreEntitySet="Состав_продажи">
+                <ScalarProperty Name="Код_продажи" ColumnName="Код_продажи" />
+                <ScalarProperty Name="Код_товара" ColumnName="Код_товара" />
+                <ScalarProperty Name="Количество" ColumnName="Количество" />
+                <ScalarProperty Name="Цена_продажи" ColumnName="Цена_продажи" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Сотрудники">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Сотрудники">
+              <MappingFragment StoreEntitySet="Сотрудники">
+                <ScalarProperty Name="Код_сотрудника" ColumnName="Код_сотрудника" />
+                <ScalarProperty Name="Фамилия" ColumnName="Фамилия" />
+                <ScalarProperty Name="Имя" ColumnName="Имя" />
+                <ScalarProperty Name="Отчество" ColumnName="Отчество" />
+                <ScalarProperty Name="Код_должности" ColumnName="Код_должности" />
+                <ScalarProperty Name="Телефон" ColumnName="Телефон" />
+                <ScalarProperty Name="Логин" ColumnName="Логин" />
+                <ScalarProperty Name="Пароль" ColumnName="Пароль" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Товары">
+            <EntityTypeMapping TypeName="ВетеринарнаяАптекаModel.Товары">
+              <MappingFragment StoreEntitySet="Товары">
+                <ScalarProperty Name="Код_товара" ColumnName="Код_товара" />
+                <ScalarProperty Name="Наименование" ColumnName="Наименование" />
+                <ScalarProperty Name="Код_категории" ColumnName="Код_категории" />
+                <ScalarProperty Name="Код_производителя" ColumnName="Код_производителя" />
+                <ScalarProperty Name="Действующее_вещество" ColumnName="Действующее_вещество" />
+                <ScalarProperty Name="Дозировка" ColumnName="Дозировка" />
+                <ScalarProperty Name="Форма_выпуска" ColumnName="Форма_выпуска" />
+                <ScalarProperty Name="Код_ед_измерения" ColumnName="Код_ед_измерения" />
+                <ScalarProperty Name="Рецептурный" ColumnName="Рецептурный" />
+                <ScalarProperty Name="Условия_хранения" ColumnName="Условия_хранения" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="Хранилище ВетеринарнаяАптекаModel.sp_alterdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="Хранилище ВетеринарнаяАптекаModel.sp_creatediagram" />
+          <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="Хранилище ВетеринарнаяАптекаModel.sp_dropdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="Хранилище ВетеринарнаяАптекаModel.sp_helpdiagramdefinition">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ВетеринарнаяАптекаModel.sp_helpdiagramdefinition_Result">
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="Хранилище ВетеринарнаяАптекаModel.sp_helpdiagrams">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ВетеринарнаяАптекаModel.sp_helpdiagrams_Result">
+                <ScalarProperty Name="Database" ColumnName="Database" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Owner" ColumnName="Owner" />
+                <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="Хранилище ВетеринарнаяАптекаModel.sp_renamediagram" />
+          <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="Хранилище ВетеринарнаяАптекаModel.sp_upgraddiagrams" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

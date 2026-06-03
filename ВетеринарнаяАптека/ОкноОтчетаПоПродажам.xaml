@@ -1,0 +1,31 @@
+﻿<Window x:Class="ВетеринарнаяАптека.ОкноОтчетаПоПродажам"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ВетеринарнаяАптека"
+        mc:Ignorable="d"
+        Title="Отчёт по продажам" Height="550" Width="800"
+        WindowStartupLocation="CenterScreen">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="📄 Отчёт по продажам" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="spReport" Margin="20">
+                <!-- Содержимое отчёта будет сгенерировано динамически -->
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+            <Button Content="🖨️ Печать" Width="100" Height="35" Margin="0,0,10,0" Click="Print_Click"/>
+            <Button Content="Закрыть" Width="80" Height="35" Click="Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,80 @@
+﻿<Window x:Class="ВетеринарнаяАптека.ОкноАдминистратора"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ВетеринарнаяАптека"
+        mc:Ignorable="d"
+        Title="Ветеринарная аптека - Администратор" Height="750" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    <Grid Background="#F5F5F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <TextBlock Text="Ветеринарная аптека" FontSize="20" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text=" - Администратор" FontSize="16" Foreground="#BDC3C7" Margin="10,5,0,0"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="420,0,0,0">
+                    <TextBlock x:Name="tbUser" Foreground="White" Margin="0,0,20,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Меню и контент -->
+        <Grid Grid.Row="1" Cursor="">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Боковое меню -->
+            <Border Grid.Column="0" Background="#34495E">
+                <ScrollViewer>
+                    <StackPanel Margin="10">
+                        <Button x:Name="btnNewSale" Content="🛒 Новая продажа" Style="{StaticResource MenuButton}" Background="#27AE60" Click="BtnNewSale_Click" Cursor="Hand"/>
+                        <Button x:Name="btnTovary" Content="📦 Товары" Style="{StaticResource MenuButton}" Click="btnTovary_Click"/>
+                        <Button x:Name="btnClients" Content="👥 Клиенты" Style="{StaticResource MenuButton}" Click="BtnClients_Click"/>                        
+                        <Button x:Name="btnEmployees" Content="👨‍⚕️ Сотрудники" Style="{StaticResource MenuButton}" Click="BtnEmployees_Click"/>
+                        <Button x:Name="btnPostavki" Content="🚚 Поставки" Style="{StaticResource MenuButton}" Click="BtnPostavki_Click"/>
+                        <Button x:Name="btnSales" Content="💰 Продажи" Style="{StaticResource MenuButton}" Click="BtnSales_Click"/>
+                        <Button x:Name="btnOstatki" Content=" Остатки" Style="{StaticResource MenuButton}" Click="BtnOstatki_Click"/>
+                        <Button x:Name="btnProshli" Content=" Просрочка" Style="{StaticResource MenuButton}" Click="BtnProshli_Click"/>
+
+                        <Border Background="#3D5167" Margin="0,15,0,5" Height="1"/>
+
+                        <Button x:Name="btnCategories" Content="📁 Категории" Style="{StaticResource MenuButton}" Click="btnCategories_Click" />
+                        <Button x:Name="btnManufacturers" Content="🏭 Производители" Style="{StaticResource MenuButton}" Click="btnManufacturers_Click" />
+                        <Button x:Name="btnSuppliers" Content="📦 Поставщики" Style="{StaticResource MenuButton}" Click="btnSuppliers_Click"/>
+
+                        
+
+                    <Border Background="#3D5167" Margin="0,15,0,5" Height="1"/>
+
+                        <Button x:Name="btnReports" Content="📊 Отчёты" Style="{StaticResource MenuButton}" Cursor="Hand" Click="btnReports_Click" />
+
+                        <Button x:Name="btnExit" Content="🔓 Выход" 
+                            Style="{StaticResource MenuButton}" 
+                            Click="Logout_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Контентная область -->
+            <Frame x:Name="MainFrame" Grid.Column="1" NavigationUIVisibility="Hidden"/>
+        </Grid>
+
+        <StatusBar Grid.Row="2" Background="#BDC3C7">
+            <StatusBarItem>
+                <TextBlock Text="Готов к работе"/>
+            </StatusBarItem>            
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="tbDateTime" Text="{Binding CurrentDateTime, FallbackValue=--.--.---- --:--}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

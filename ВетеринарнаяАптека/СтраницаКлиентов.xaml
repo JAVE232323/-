@@ -1,0 +1,96 @@
+﻿<Page x:Class="ВетеринарнаяАптека.СтраницаКлиентов"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ВетеринарнаяАптека"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Клиенты">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="👥 Управление клиентами" FontSize="20" FontWeight="Bold"/>
+        </StackPanel>
+
+        <!-- Панель поиска и действий -->
+        <Border Grid.Row="1" BorderBrush="#BDC3C7" BorderThickness="1" Padding="10" Margin="0,0,0,10" CornerRadius="5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="tbSearch" Height="30" TextChanged="TbSearch_TextChanged"/>
+
+                <Button x:Name="btnSearch" Grid.Column="1" Content="🔍 Поиск" Width="80" Height="30" Margin="10,0,0,0" Click="Search_Click"/>
+                <Button x:Name="btnAdd" Grid.Column="2" Content="➕ Добавить" Width="100" Height="30" Margin="10,0,0,0" Click="Add_Click"/>
+                <Button x:Name="btnEdit" Grid.Column="3" Content="✏️ Редактировать" Width="110" Height="30" Margin="10,0,0,0" Click="Edit_Click"/>
+                <Button x:Name="btnDelete" Grid.Column="4" Content="🗑️ Удалить" Width="100" Height="30" Margin="10,0,0,0" Click="Delete_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Таблица клиентов -->
+        <DataGrid x:Name="dgClients" Grid.Row="2" AutoGenerateColumns="False" 
+          IsReadOnly="True" SelectionMode="Single"
+          SelectionChanged="DgClients_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Код" Binding="{Binding Код_клиента}" Width="60"/>
+                <DataGridTextColumn Header="Фамилия" Binding="{Binding Фамилия}" Width="120"/>
+                <DataGridTextColumn Header="Имя" Binding="{Binding Имя}" Width="100"/>
+                <DataGridTextColumn Header="Отчество" Binding="{Binding Отчество}" Width="120"/>
+                <DataGridTextColumn Header="Телефон" Binding="{Binding Телефон}" Width="130"/>
+                <DataGridTextColumn Header="Количество животных" Binding="{Binding AnimalsCount}" Width="130"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <!-- Детальная информация о клиенте и его животных -->
+        <Border Grid.Row="3" BorderBrush="#BDC3C7" BorderThickness="1" Padding="10" Margin="0,10,0,0" CornerRadius="5">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="🐕 Животные клиента" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                    <Button x:Name="btnAddAnimal" Content="➕ Добавить животное" Width="130" Height="30" Click="AddAnimal_Click"/>
+                </StackPanel>
+
+                <DataGrid x:Name="dgAnimals" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Код" Binding="{Binding Код_животного}" Width="60"/>
+                        <DataGridTextColumn Header="Кличка" Binding="{Binding Кличка}" Width="120"/>
+                        <DataGridTextColumn Header="Вид" Binding="{Binding Вид_животного}" Width="100"/>
+                        <DataGridTextColumn Header="Порода" Binding="{Binding Порода}" Width="120"/>
+                        <DataGridTextColumn Header="Дата рождения" Binding="{Binding Дата_рождения_Формат}" Width="100"/>
+                        <DataGridTextColumn Header="Ветпаспорт" Binding="{Binding Ветеринарный_паспорт}" Width="120"/>
+                        <DataGridTemplateColumn Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button x:Name="btnEditAnimal" Content="✏️" Click="EditAnimal_Click" Tag="{Binding}" Width="30" Height="25" Margin="0,0,5,0"/>
+                                        <Button x:Name="btnDeleteAnimal" Content="🗑️" Click="DeleteAnimal_Click" Tag="{Binding}" Width="30" Height="25"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock x:Name="tbNoAnimals" Grid.Row="1" Text="Нет животных у данного клиента" 
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" Foreground="Gray"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

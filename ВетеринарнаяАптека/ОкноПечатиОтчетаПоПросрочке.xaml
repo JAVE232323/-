@@ -1,0 +1,32 @@
+﻿<Window x:Class="ВетеринарнаяАптека.ОкноПечатиОтчетаПоПросрочке"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ВетеринарнаяАптека"
+        mc:Ignorable="d"
+        Title="Отчёт по просроченным товарам" Height="550" Width="800"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="📄 Отчёт по просроченным и истекающим товарам" 
+                   FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="spReport" Margin="20">
+                <!-- Заголовок отчёта будет добавлен динамически -->
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+            <Button Content="🖨️ Печать" Width="100" Height="35" Margin="0,0,10,0" Click="Print_Click"/>
+            <Button Content="📎 Сохранить как PDF" Width="130" Height="35" Margin="0,0,10,0" Click="SavePdf_Click"/>
+            <Button Content="Закрыть" Width="80" Height="35" Click="Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

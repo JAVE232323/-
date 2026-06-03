@@ -1,0 +1,93 @@
+﻿<Window x:Class="ВетеринарнаяАптека.ОкноДобавленияПоставок"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ВетеринарнаяАптека"
+        mc:Ignorable="d"
+        Title="Новая поставка" Height="600" Width="800"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="🚚 Оформление поставки" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <Border Grid.Row="1" BorderBrush="#BDC3C7" BorderThickness="1" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="200"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="35"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Поставщик:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="cbSupplier" Grid.Row="0" Grid.Column="1" 
+                          DisplayMemberPath="Наименование" SelectedValuePath="Код_поставщика"
+                          Height="30" Margin="0,0,10,0"/>
+
+                <TextBlock Text="Дата поставки:" Grid.Row="1" VerticalAlignment="Center"/>
+                <DatePicker x:Name="dpDate" Grid.Row="1" Grid.Column="1" Height="30" Margin="0,0,10,0"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" BorderBrush="#BDC3C7" BorderThickness="1" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Товары в поставке" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Button Content="➕ Добавить товар" Width="120" Click="AddTovar_Click"/>
+                </StackPanel>
+
+                <DataGrid x:Name="dgItems" Grid.Row="1" AutoGenerateColumns="False" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Товар" Binding="{Binding Товар.Наименование}" Width="200"/>
+                        <DataGridTextColumn Header="Количество" Binding="{Binding Количество}" Width="80"/>
+                        <DataGridTextColumn Header="Закупочная цена" Binding="{Binding Закупочная_цена}" Width="100"/>
+                        <DataGridTextColumn Header="Серия" Binding="{Binding Серия_партии}" Width="120"/>
+                        <DataGridTextColumn Header="Срок годности" Binding="{Binding Срок_годности, StringFormat=dd.MM.yyyy}" Width="100"/>
+                        <DataGridTextColumn Header="Сумма" Binding="{Binding Sum}" Width="100"/>
+                        <DataGridTemplateColumn Width="60">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="❌" Click="RemoveItem_Click" Tag="{Binding}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10">
+            <TextBlock Text="Итого по поставке: " FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBlock x:Name="tbTotal" FontSize="16" FontWeight="Bold" Foreground="Green" VerticalAlignment="Center" Width="120"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10">
+            <Button Content="💾 Сохранить" Width="120" Height="35" Margin="0,0,10,0" Click="Save_Click"/>
+            <Button Content="Отмена" Width="100" Height="35" Click="Cancel_Click"/>
+        </StackPanel>
+
+        <StatusBar Grid.Row="5" Margin="-10,-5,-10,-10">
+            <StatusBarItem>
+                <TextBlock x:Name="tbStatus" Foreground="Gray"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

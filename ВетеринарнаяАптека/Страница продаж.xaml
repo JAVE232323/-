@@ -1,0 +1,149 @@
+﻿<Page x:Class="ВетеринарнаяАптека.Страница_продаж"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ВетеринарнаяАптека"
+      mc:Ignorable="d" 
+      Title="Страница_продаж"
+      Height="Auto" Width="Auto">
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="200"/>
+                </Grid.RowDefinitions>
+
+                <!-- Заголовок -->
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="💰 Управление продажами" FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+
+                <!-- Фильтры -->
+                <Border Grid.Row="1" BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Padding="10" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="Фильтры" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Период:" VerticalAlignment="Center" Margin="5"/>
+                            <DatePicker x:Name="dpStart" Grid.Column="1" SelectedDateChanged="Filter_Changed" Margin="5" Height="30"/>
+                            <TextBlock Text="—" Grid.Column="2" VerticalAlignment="Center" Margin="5"/>
+                            <DatePicker x:Name="dpEnd" Grid.Column="3" SelectedDateChanged="Filter_Changed" Margin="5" Height="30"/>
+
+                            <Button x:Name="SearchBtn" Grid.Column="4" Content="🔍 Поиск" Width="80" Margin="5" Click="Search_Click" Height="30"/>
+                            <Button x:Name="ResetBtn" Grid.Column="5" Content="🔄 Сброс" Width="80" Margin="5" Click="Reset_Click" Height="30"/>
+
+                            <TextBlock Text="Сотрудник:" Grid.Row="1" VerticalAlignment="Center" Margin="5"/>
+                            <ComboBox x:Name="cbEmployee" Grid.Row="1" Grid.Column="1" DisplayMemberPath="FullName" SelectedValuePath="Код_сотрудника" SelectionChanged="Filter_Changed" Margin="5" Height="30"/>
+
+                            <TextBlock Text="Клиент:" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Margin="5"/>
+                            <ComboBox x:Name="cbClient" Grid.Row="1" Grid.Column="3" DisplayMemberPath="FullName" SelectedValuePath="Код_клиента" SelectionChanged="Filter_Changed" Margin="5" Height="30"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Статистика -->
+                <Border Grid.Row="2" BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Padding="10" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Background="#E3F2FD" CornerRadius="5" Padding="10" Margin="5">
+                            <StackPanel>
+                                <TextBlock Text="Общая сумма продаж" FontSize="12" Foreground="Gray"/>
+                                <TextBlock x:Name="tbTotalSum" Text="0 ₽" FontSize="18" FontWeight="Bold" Foreground="#1976D2"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Background="#E8F5E9" CornerRadius="5" Padding="10" Margin="5">
+                            <StackPanel>
+                                <TextBlock Text="Количество продаж" FontSize="12" Foreground="Gray"/>
+                                <TextBlock x:Name="tbTotalCount" Text="0" FontSize="18" FontWeight="Bold" Foreground="#388E3C"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Background="#FFF3E0" CornerRadius="5" Padding="10" Margin="5">
+                            <StackPanel>
+                                <TextBlock Text="Средний чек" FontSize="12" Foreground="Gray"/>
+                                <TextBlock x:Name="tbAverageCheck" Text="0 ₽" FontSize="18" FontWeight="Bold" Foreground="#F57C00"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Список продаж - с ограничением по высоте через Grid -->
+                <DataGrid x:Name="dgSales" Grid.Row="3" 
+              AutoGenerateColumns="False" 
+              IsReadOnly="True" 
+              SelectionMode="Single"
+              SelectionChanged="DgSales_SelectionChanged"
+              Margin="0,0,0,10"
+              VerticalScrollBarVisibility="Auto"
+              HorizontalScrollBarVisibility="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="№ продажи" Binding="{Binding Код_продажи}" Width="80"/>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding Дата_продажи, StringFormat='dd.MM.yyyy'}" Width="100"/>
+                        <DataGridTextColumn Header="Сотрудник" Binding="{Binding Сотрудник}" Width="150"/>
+                        <DataGridTextColumn Header="Клиент" Binding="{Binding Клиент}" Width="150"/>
+                        <DataGridTextColumn Header="Сумма" Binding="{Binding Итоговая_сумма}" Width="120"/>
+                        <DataGridTemplateColumn Header="Действия" Width="120">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="🗑️" Width="30" Height="25" Click="DeleteSale_Click" Tag="{Binding}" ToolTip="Удалить продажу"/>
+                                        <Button Content="🖨️" Width="30" Height="25" Margin="5,0,0,0" Click="ReprintReceipt_Click" Tag="{Binding}" ToolTip="Печать чека"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Кнопки отчётов -->
+                <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">
+                    <Button x:Name="PrintReportBtn" Content="📊 Сформировать отчёт" Width="180" Height="35" Click="PrintReport_Click" Margin="5"/>
+                </StackPanel>
+
+                <!-- Заголовок деталей продажи -->
+                <TextBlock Grid.Row="5" Text="Состав продажи:" FontWeight="Bold" FontSize="14" Margin="0,0,0,5"/>
+
+                <!-- Состав продажи -->
+                <DataGrid x:Name="dgSaleItems" Grid.Row="6" 
+              AutoGenerateColumns="False" 
+              IsReadOnly="True"
+              Height="100"
+              VerticalScrollBarVisibility="Auto"
+              Margin="0,0,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Товар" Binding="{Binding Наименование}" Width="*"/>
+                        <DataGridTextColumn Header="Количество" Binding="{Binding Количество}" Width="100"/>
+                        <DataGridTextColumn Header="Цена" Binding="{Binding Цена_продажи}" Width="100"/>
+                        <DataGridTextColumn Header="Сумма" Binding="{Binding Sum}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </ScrollViewer>
+    </Grid>   
+    
+</Page>
