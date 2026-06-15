@@ -182,29 +182,28 @@ namespace ВетеринарнаяАптека
                 var startDate = periodWindow.StartDate;
                 var endDate = periodWindow.EndDate.AddDays(1);
 
-                var topProducts = _context.Состав_продажи
-                    .Include(x => x.Товары)
-                    .Include(x => x.Продажи)
-                    .Where(x => x.Продажи.Дата_продажи >= startDate &&
-                                x.Продажи.Дата_продажи <= endDate)
-                    .GroupBy(x => x.Код_товара)
-                    .Select(g => new
-                    {
-                        Товар = g.First().Товары != null ? g.First().Товары.Наименование : "—",
-                        Количество = g.Sum(x => x.Количество),
-                        Сумма = g.Sum(x => x.Количество * x.Цена_продажи)
-                    })
-                    .OrderByDescending(x => x.Количество)
-                    .Take(10)
-                    .ToList();
+                // Группируем по коду товара и наименованию (включаем наименование в ключ)
+                var query = from sp in _context.Состав_продажи
+                            join p in _context.Продажи on sp.Код_продажи equals p.Код_продажи
+                            join t in _context.Товары on sp.Код_товара equals t.Код_товара
+                            where p.Дата_продажи >= startDate && p.Дата_продажи <= endDate
+                            group sp by new { sp.Код_товара, t.Наименование } into g
+                            select new
+                            {
+                                Товар = g.Key.Наименование,
+                                Количество = g.Sum(x => x.Количество),
+                                Сумма = g.Sum(x => x.Количество * x.Цена_продажи)
+                            };
+
+                var topProducts = query.OrderByDescending(x => x.Количество).Take(10).ToList();
 
                 var data = topProducts.Select((x, index) => new[]
                 {
-                    (index + 1).ToString(),
-                    x.Товар,
-                    x.Количество.ToString(),
-                    x.Сумма.ToString("N2") + " ₽"
-                }).ToList();
+            (index + 1).ToString(),
+            x.Товар,
+            x.Количество.ToString(),
+            x.Сумма.ToString("N2") + " ₽"
+        }).ToList();
 
                 var reportWindow = new ОкноСтандартныхОтчетов(
                     title: $"Топ-10 товаров за {startDate:dd.MM.yyyy} - {periodWindow.EndDate:dd.MM.yyyy}",
@@ -224,28 +223,27 @@ namespace ВетеринарнаяАптека
                 var startDate = periodWindow.StartDate;
                 var endDate = periodWindow.EndDate.AddDays(1);
 
-                var topClients = _context.Продажи
-                    .Include(x => x.Клиенты)
-                    .Where(x => x.Дата_продажи >= startDate && x.Дата_продажи <= endDate)
-                    .GroupBy(x => x.Код_клиента)
-                    .Select(g => new
-                    {
-                        Клиент = g.First().Клиенты != null ?
-                                 g.First().Клиенты.Фамилия + " " + g.First().Клиенты.Имя : "—",
-                        Сумма = g.Sum(x => x.Итоговая_сумма ?? 0),
-                        Количество = g.Count()
-                    })
-                    .OrderByDescending(x => x.Сумма)
-                    .Take(10)
-                    .ToList();
+                // Группируем по коду клиента и его ФИО (включаем в ключ)
+                var query = from p in _context.Продажи
+                            join c in _context.Клиенты on p.Код_клиента equals c.Код_клиента
+                            where p.Дата_продажи >= startDate && p.Дата_продажи <= endDate
+                            group p by new { c.Код_клиента, c.Фамилия, c.Имя, c.Отчество } into g
+                            select new
+                            {
+                                Клиент = g.Key.Фамилия + " " + g.Key.Имя + (string.IsNullOrEmpty(g.Key.Отчество) ? "" : " " + g.Key.Отчество),
+                                Сумма = g.Sum(x => x.Итоговая_сумма ?? 0),
+                                Количество = g.Count()
+                            };
+
+                var topClients = query.OrderByDescending(x => x.Сумма).Take(10).ToList();
 
                 var data = topClients.Select((x, index) => new[]
                 {
-                    (index + 1).ToString(),
-                    x.Клиент,
-                    x.Сумма.ToString("N2") + " ₽",
-                    x.Количество.ToString()
-                }).ToList();
+            (index + 1).ToString(),
+            x.Клиент,
+            x.Сумма.ToString("N2") + " ₽",
+            x.Количество.ToString()
+        }).ToList();
 
                 var reportWindow = new ОкноСтандартныхОтчетов(
                     title: $"Топ-10 клиентов за {startDate:dd.MM.yyyy} - {periodWindow.EndDate:dd.MM.yyyy}",
